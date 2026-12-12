@@ -43,6 +43,7 @@
   "build": {
     "appId": "ke.fundisena.app",
     "productName": "Fundi-Sena",
+    "beforeBuild": "./electron/beforeBuild.cjs",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -73,15 +74,18 @@
           ]
         }
       ],
-      "icon": "build/icon.ico",
-      "artifactName": "Fundi-Sena-${version}-win-${arch}-${target}.${ext}"
+      "icon": "build/icon.ico"
     },
     "nsis": {
+      "artifactName": "Fundi-Sena-${version}-win-${arch}-nsis.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Fundi-Sena"
+    },
+    "portable": {
+      "artifactName": "Fundi-Sena-${version}-win-${arch}-portable.${ext}"
     }
   }
 }
