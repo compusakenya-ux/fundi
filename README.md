@@ -70,6 +70,11 @@ docker build -t pkmombasa/fundi-sena:latest -t pkmombasa/fundi-sena:1.0.0 .
 docker compose up -d
 ```
 
+### Publish to Docker Hub (1-Click Helper & GitHub Actions CI)
+
+- **Windows PowerShell helper:** Run `.\scripts\publish-docker.ps1` to check the Docker daemon, sign in to `pkmombasa`, build `pkmombasa/fundi-sena:latest` + `:1.0.0`, run a `/healthz` smoke test, and push both tags.
+- **Automated Multi-Arch CI:** `.github/workflows/docker-publish.yml` builds and publishes `linux/amd64` + `linux/arm64` images on push to `main` (or manual dispatch) once `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository secrets are configured.
+
 ---
 
 ## Version 2 — Offline Windows Desktop Installer
