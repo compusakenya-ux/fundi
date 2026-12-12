@@ -1,0 +1,14 @@
+node_modules
+release
+dist
+.git
+.gitignore
+electron
+build
+tests
+*.log
+npm-debug.log*
+.env
+.env.*
+.DS_Store
+Thumbs.db

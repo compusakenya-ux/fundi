@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto,
+      Helvetica, Arial, sans-serif;
+    background-color: #110f0d;
+    color: #faf6f0;
+  }
+}
+
+/* Fundi-Sena Warm Obsidian & Sunset Copper Architectural Studio */
+.sena-header-glow {
+  background:
+    radial-gradient(
+      640px circle at 12% -20%,
+      rgba(244, 107, 30, 0.16),
+      transparent 60%
+    ),
+    radial-gradient(
+      520px circle at 88% -20%,
+      rgba(255, 159, 46, 0.1),
+      transparent 55%
+    ),
+    #14110e;
+}
+
+.cad-grid-bg {
+  background-color: #13100e;
+  background-image:
+    linear-gradient(to right, rgba(244, 107, 30, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 107, 30, 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 159, 46, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 159, 46, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom warm copper range sliders */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #2b231c;
+  border-radius: 9999px;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ff9f2e 0%, #f46b1e 65%, #d9480f 100%);
+  border: 2px solid #faf6f0;
+  box-shadow: 0 1px 6px rgba(244, 107, 30, 0.55);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 10px rgba(255, 159, 46, 0.75);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ff9f2e 0%, #f46b1e 65%, #d9480f 100%);
+  border: 2px solid #faf6f0;
+  box-shadow: 0 1px 6px rgba(244, 107, 30, 0.55);
+  cursor: pointer;
+}
+
+/* Warm bronze studio scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(20, 17, 14, 0.75);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 96, 76, 0.5);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 107, 30, 0.65);
+}
+
+/* Print stylesheet for Fundi-Sena IQSK SMM Materials Bill of Quantities */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    background: #ffffff !important;
+    color: #1c1917 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-boq-container {
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #1c1917 !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-boq-container table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 10pt !important;
+  }
+
+  .print-boq-container th,
+  .print-boq-container td {
+    border: 1px solid #d6d3d1 !important;
+    padding: 4px 6px !important;
+    color: #1c1917 !important;
+  }
+
+  .print-boq-container thead {
+    display: table-header-group;
+  }
+
+  .print-boq-container tr,
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+}

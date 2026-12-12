@@ -1,0 +1,16 @@
+services:
+  fundi-sena:
+    image: pkmombasa/fundi-sena:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fundi-sena-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:80/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
